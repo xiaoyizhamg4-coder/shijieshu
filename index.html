@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="format-detection" content="telephone=no" />
+    <title>上博世界树文案签</title>
+    <link rel="stylesheet" href="./styles.css?v=11" />
+  </head>
+  <body>
+    <main class="app-shell" id="app">
+      <section class="screen screen-home is-active" data-screen="home">
+        <div class="ambient-bg" aria-hidden="true"></div>
+        <header class="museum-header">
+          <p class="app-name-top">上博世界树文案签</p>
+        </header>
+
+        <section class="hero-stage" aria-label="世界树之巅">
+          <div class="exhibition-center">
+            <p class="museum-name">上海博物馆</p>
+            <p class="exhibition-kicker">世界树之巅：美洲古代文明大展</p>
+          </div>
+          <img class="hero-title-image" src="./assets/generated/title-world-tree.png?v=2" alt="世界树之巅" />
+          <p class="hero-copy">点亮三段分支，抽取你的展览小红书文案。</p>
+        </section>
+
+        <section class="home-action-zone">
+          <button class="gold-button primary-cta" type="button" data-action="start">
+            抽取文案签
+          </button>
+        </section>
+      </section>
+
+      <section class="screen screen-choose" data-screen="choose">
+        <div class="ambient-bg" aria-hidden="true"></div>
+        <header class="step-header">
+          <button class="icon-button" type="button" data-action="back" aria-label="返回">
+            ‹
+          </button>
+          <div class="step-count"><span id="stepIndex">1</span>/3</div>
+        </header>
+
+        <section class="tree-progress" aria-label="世界树分支进度">
+          <img src="./assets/generated/world-tree-cutout.png" alt="" class="tree-cutout" />
+          <img src="./assets/generated/branch-glow-clean.png?v=1" alt="" class="branch-glow" />
+          <svg viewBox="0 0 320 360" role="img" aria-label="正在点亮世界树">
+            <defs>
+              <linearGradient id="activeBranch" x1="0" x2="1" y1="0" y2="1">
+                <stop offset="0%" stop-color="#FFF3B8" />
+                <stop offset="54%" stop-color="#F4C96B" />
+                <stop offset="100%" stop-color="#54F1D9" />
+              </linearGradient>
+            </defs>
+            <path class="branch base" d="M158 330 L168 232" />
+            <path class="branch base" d="M168 232 L130 160" />
+            <path class="branch base" d="M130 160 L162 76" />
+            <path class="branch side side-one" d="M168 232 L252 170" />
+            <path class="branch side side-two" d="M130 160 L62 112" />
+            <path class="branch side side-three" d="M162 76 L236 34" />
+            <path class="branch active active-main step-one-on" d="M158 330 L168 232" />
+            <path class="branch active active-main step-two-on" d="M168 232 L130 160" />
+            <path class="branch active active-main step-three-on" d="M130 160 L162 76" />
+            <path class="branch active step-one-on" d="M168 232 L252 170" />
+            <path class="branch active step-two-on" d="M130 160 L62 112" />
+            <path class="branch active step-three-on" d="M162 76 L236 34" />
+            <circle class="progress-node node-one" cx="168" cy="232" r="8" />
+            <circle class="progress-node node-two" cx="130" cy="160" r="8" />
+            <circle class="progress-node node-three" cx="162" cy="76" r="8" />
+          </svg>
+        </section>
+
+        <section class="question-panel rune-card">
+          <p class="step-label" id="stepLabel">第一段分支</p>
+          <h2 id="questionTitle">你是谁？</h2>
+          <div class="option-grid" id="options"></div>
+          <button class="confirm-button" type="button" data-action="confirm-step">
+            点亮
+          </button>
+          <button class="chance-button" type="button" data-action="chance">
+            随缘生长
+          </button>
+        </section>
+      </section>
+
+      <section class="screen screen-loading" data-screen="loading" aria-live="polite">
+        <section class="fruit-stage">
+          <div class="energy-orbit" aria-hidden="true">
+            <span class="orbit-ring orbit-ring-one"></span>
+            <span class="orbit-ring orbit-ring-two"></span>
+            <span class="orbit-dot orbit-dot-one"></span>
+            <span class="orbit-dot orbit-dot-two"></span>
+            <span class="orbit-dot orbit-dot-three"></span>
+          </div>
+          <svg class="fruit-orb" viewBox="0 0 200 200" aria-hidden="true">
+            <defs>
+              <radialGradient id="fruitOrbGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#FFE7A6" stop-opacity="0.32" />
+                <stop offset="36%" stop-color="#F4C96B" stop-opacity="0.16" />
+                <stop offset="68%" stop-color="#35E4D0" stop-opacity="0.1" />
+                <stop offset="100%" stop-color="#35E4D0" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <circle cx="100" cy="100" r="92" fill="url(#fruitOrbGlow)" />
+            <circle class="fruit-orb-ring" cx="100" cy="100" r="70" />
+          </svg>
+          <div class="fruit-growth" aria-label="灵感果成熟中">
+            <img class="fruit-frame fruit-frame-three" src="./assets/generated/inspiration-fruit-restored.png?v=1" alt="灵感果" />
+          </div>
+          <div class="ripen-ring" aria-hidden="true"></div>
+        </section>
+      </section>
+
+      <section class="screen screen-result" data-screen="result">
+        <div class="ambient-bg" aria-hidden="true"></div>
+        <header class="result-header">
+          <p class="product-name">上博世界树文案签</p>
+          <h2>世界树灵感签</h2>
+        </header>
+
+        <div class="selected-tags" id="selectedTags"></div>
+
+        <article class="slip-card rune-card">
+          <p class="slip-eyebrow">灵感果已打开</p>
+          <h3 id="copyTitle"></h3>
+          <p id="copyBody"></p>
+          <div class="hashtags" id="copyHashtags"></div>
+        </article>
+
+        <div class="result-actions">
+          <button class="gold-button" type="button" data-action="copy">
+            复制去小红书
+          </button>
+          <button class="ghost-button" type="button" data-action="reroll">
+            换一签
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <div class="sheet-mask" id="copySheet" aria-hidden="true">
+      <section class="copy-sheet rune-card" role="dialog" aria-modal="true" aria-labelledby="copySheetTitle">
+        <h2 id="copySheetTitle">文案已收好</h2>
+        <p>配上你的展览照片，就能去小红书发布啦。</p>
+        <button class="gold-button" type="button" data-action="close-sheet">我知道了</button>
+      </section>
+    </div>
+
+    <script src="./app.js?v=11"></script>
+  </body>
+</html>
