@@ -52,6 +52,15 @@ button {
     url("./assets/generated/world-tree-bg.png") top center / cover no-repeat,
     radial-gradient(circle at 50% 14%, rgba(53, 228, 208, 0.2), transparent 28%),
     linear-gradient(180deg, #06282d 0%, #021c20 50%, #011417 100%);
+  background:
+    linear-gradient(180deg, rgba(2, 28, 32, 0.08) 0%, rgba(2, 28, 32, 0.3) 42%, rgba(1, 20, 23, 0.9) 100%),
+    image-set(
+        url("./assets/generated/world-tree-bg.webp") type("image/webp"),
+        url("./assets/generated/world-tree-bg.png") type("image/png")
+      )
+      top center / cover no-repeat,
+    radial-gradient(circle at 50% 14%, rgba(53, 228, 208, 0.2), transparent 28%),
+    linear-gradient(180deg, #06282d 0%, #021c20 50%, #011417 100%);
 }
 
 .screen {
@@ -646,6 +655,14 @@ button {
     linear-gradient(180deg, rgba(1, 20, 23, 0.48) 0%, rgba(1, 20, 23, 0.66) 42%, rgba(1, 20, 23, 0.9) 100%),
     url("./assets/generated/world-tree-bg.png") top center / cover no-repeat,
     #011417;
+  background:
+    linear-gradient(180deg, rgba(1, 20, 23, 0.48) 0%, rgba(1, 20, 23, 0.66) 42%, rgba(1, 20, 23, 0.9) 100%),
+    image-set(
+        url("./assets/generated/world-tree-bg.webp") type("image/webp"),
+        url("./assets/generated/world-tree-bg.png") type("image/png")
+      )
+      top center / cover no-repeat,
+    #011417;
   isolation: isolate;
 }
 
@@ -693,7 +710,7 @@ button {
   overflow: visible;
   pointer-events: none;
   transform: translate(-50%, -50%);
-  animation: fruitOrbWake 2100ms ease both;
+  animation: fruitOrbWake 1400ms ease both;
 }
 
 .fruit-orb-ring {
@@ -722,8 +739,8 @@ button {
   width: min(36vw, 170px);
   aspect-ratio: 602 / 1140;
   animation:
-    fruitLift 2100ms cubic-bezier(0.2, 0.82, 0.18, 1) both,
-    fruitBreath 1200ms ease-in-out 1050ms infinite;
+    fruitLift 1400ms cubic-bezier(0.2, 0.82, 0.18, 1) both,
+    fruitBreath 760ms ease-in-out 700ms infinite;
 }
 
 .fruit-growth::before,
@@ -766,7 +783,7 @@ button {
   object-fit: contain;
   display: block;
   opacity: 0;
-  animation: fruitStageThree 2100ms ease both;
+  animation: fruitStageThree 1400ms ease both;
   background: transparent !important;
   filter: none !important;
 }

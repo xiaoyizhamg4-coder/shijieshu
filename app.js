@@ -27,6 +27,7 @@ const fallbackCopyLibrary = [
 ];
 
 let copyLibrary = [...fallbackCopyLibrary];
+let copyLibraryPromise = null;
 
 const steps = [
   {
@@ -100,15 +101,41 @@ const copySheet = document.getElementById("copySheet");
 const toast = document.getElementById("toast");
 
 function showScreen(name) {
+  loadScreenAssets(name);
   state.screen = name;
   screens.forEach((screen) => {
     screen.classList.toggle("is-active", screen.dataset.screen === name);
   });
 }
 
+function loadScreenAssets(name) {
+  const screen = document.querySelector(`[data-screen="${name}"]`);
+  if (!screen) return;
+
+  screen.querySelectorAll("img[data-src]").forEach((image) => {
+    const source = image.dataset.src;
+    const fallback = image.dataset.fallback;
+    if (!source) return;
+
+    if (fallback) {
+      image.addEventListener(
+        "error",
+        () => {
+          if (image.src.endsWith(fallback)) return;
+          image.src = fallback;
+        },
+        { once: true },
+      );
+    }
+
+    image.src = source;
+    image.removeAttribute("data-src");
+  });
+}
+
 async function loadCopyLibrary() {
   try {
-    const response = await fetch(`${DATA_URL}?v=1`, { cache: "no-store" });
+    const response = await fetch(`${DATA_URL}?v=2`, { cache: "force-cache" });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
     if (!Array.isArray(data) || data.length === 0) throw new Error("empty library");
@@ -119,8 +146,14 @@ async function loadCopyLibrary() {
   }
 }
 
+function ensureCopyLibraryLoaded() {
+  if (!copyLibraryPromise) copyLibraryPromise = loadCopyLibrary();
+  return copyLibraryPromise;
+}
+
 function renderStep() {
   const current = steps[state.step];
+  if (state.step === steps.length - 1) loadScreenAssets("loading");
   stepIndex.textContent = String(state.step + 1);
   stepLabel.textContent = current.label;
   questionTitle.textContent = current.question;
@@ -243,13 +276,15 @@ function goBack() {
   showScreen("home");
 }
 
-function generateResult() {
-  state.currentCopy = pickCopy();
+async function generateResult() {
   showScreen("loading");
-  window.setTimeout(() => {
-    renderResult();
-    showScreen("result");
-  }, 2350);
+  await Promise.all([
+    ensureCopyLibraryLoaded(),
+    new Promise((resolve) => window.setTimeout(resolve, 1500)),
+  ]);
+  state.currentCopy = pickCopy();
+  renderResult();
+  showScreen("result");
 }
 
 function pickCopy() {
@@ -435,6 +470,7 @@ document.addEventListener("click", (event) => {
   if (!action) return;
 
   if (action === "start") {
+    ensureCopyLibraryLoaded();
     state.step = 0;
     state.selections = {};
     renderStep();
@@ -470,4 +506,11 @@ copySheet.addEventListener("click", (event) => {
   if (event.target === copySheet) closeSheet();
 });
 
-loadCopyLibrary();
+window.addEventListener(
+  "load",
+  () => {
+    const schedule = window.requestIdleCallback || ((callback) => window.setTimeout(callback, 800));
+    schedule(() => ensureCopyLibraryLoaded(), { timeout: 1600 });
+  },
+  { once: true },
+);

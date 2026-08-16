@@ -5,7 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="format-detection" content="telephone=no" />
     <title>上博世界树文案签</title>
-    <link rel="stylesheet" href="./styles.css?v=11" />
+    <link
+      rel="preload"
+      as="image"
+      href="./assets/generated/world-tree-bg.webp"
+      type="image/webp"
+      fetchpriority="high"
+    />
+    <link rel="stylesheet" href="./styles.css?v=12" />
   </head>
   <body>
     <main class="app-shell" id="app">
@@ -41,8 +48,20 @@
         </header>
 
         <section class="tree-progress" aria-label="世界树分支进度">
-          <img src="./assets/generated/world-tree-cutout.png" alt="" class="tree-cutout" />
-          <img src="./assets/generated/branch-glow-clean.png?v=1" alt="" class="branch-glow" />
+          <img
+            data-src="./assets/generated/world-tree-cutout.webp"
+            data-fallback="./assets/generated/world-tree-cutout.png"
+            alt=""
+            class="tree-cutout"
+            decoding="async"
+          />
+          <img
+            data-src="./assets/generated/branch-glow-clean.webp"
+            data-fallback="./assets/generated/branch-glow-clean.png"
+            alt=""
+            class="branch-glow"
+            decoding="async"
+          />
           <svg viewBox="0 0 320 360" role="img" aria-label="正在点亮世界树">
             <defs>
               <linearGradient id="activeBranch" x1="0" x2="1" y1="0" y2="1">
@@ -104,7 +123,13 @@
             <circle class="fruit-orb-ring" cx="100" cy="100" r="70" />
           </svg>
           <div class="fruit-growth" aria-label="灵感果成熟中">
-            <img class="fruit-frame fruit-frame-three" src="./assets/generated/inspiration-fruit-restored.png?v=1" alt="灵感果" />
+            <img
+              class="fruit-frame fruit-frame-three"
+              data-src="./assets/generated/inspiration-fruit-restored.webp"
+              data-fallback="./assets/generated/inspiration-fruit-restored.png"
+              alt="灵感果"
+              decoding="async"
+            />
           </div>
           <div class="ripen-ring" aria-hidden="true"></div>
         </section>
@@ -147,6 +172,6 @@
       </section>
     </div>
 
-    <script src="./app.js?v=11"></script>
+    <script src="./app.js?v=12"></script>
   </body>
 </html>
