@@ -11,6 +11,12 @@
   --line: rgba(91, 174, 170, 0.36);
   --gold-line: rgba(244, 201, 107, 0.48);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --font-ui:
+    "OPPOSans M", "OPPOSans-M", "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", sans-serif;
+  --font-editorial:
+    "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC",
+    serif;
   font-family:
     -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
     "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
@@ -81,6 +87,11 @@ button {
   opacity: 1;
   pointer-events: auto;
   transform: translateY(0);
+}
+
+.screen-choose,
+.screen-result {
+  font-family: var(--font-ui);
 }
 
 .ambient-bg {
@@ -526,15 +537,15 @@ button {
 
 .step-label {
   color: var(--cyan);
-  font-size: 14px;
+  font-size: 12px;
   font-weight: 700;
 }
 
 .question-panel h2 {
   margin: 8px 0 18px;
   color: var(--text);
-  font-size: 34px;
-  line-height: 1.1;
+  font-size: 24px;
+  line-height: 1.2;
 }
 
 .option-grid {
@@ -566,7 +577,7 @@ button {
   border: 1px solid var(--line);
   border-radius: 16px;
   color: var(--text);
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 800;
   line-height: 1.25;
   text-align: center;
@@ -575,7 +586,7 @@ button {
 
 .screen-choose.is-multi-step .branch-option {
   min-height: 52px;
-  font-size: 14px;
+  font-size: 13px;
 }
 
 .branch-option.is-selected {
@@ -601,6 +612,7 @@ button {
   border: 1px solid var(--gold-line);
   border-radius: 999px;
   color: var(--gold-light);
+  font-size: 14px;
   font-weight: 800;
   background: rgba(42, 78, 82, 0.72);
 }
@@ -613,7 +625,7 @@ button {
   min-height: 34px;
   margin-top: 0;
   padding: 0 14px;
-  font-size: 13px;
+  font-size: 12px;
   background: rgba(1, 20, 23, 0.46);
 }
 
@@ -967,7 +979,7 @@ button {
 .result-header h2 {
   margin: 8px 0 0;
   color: var(--gold-light);
-  font-size: 34px;
+  font-size: 24px;
 }
 
 .selected-tags {
@@ -984,7 +996,7 @@ button {
   border: 1px solid rgba(244, 201, 107, 0.3);
   border-radius: 999px;
   color: var(--gold-light);
-  font-size: 12px;
+  font-size: 11px;
   background: rgba(18, 56, 62, 0.74);
 }
 
@@ -1025,23 +1037,61 @@ button {
 
 .slip-eyebrow {
   color: var(--cyan);
-  font-size: 14px;
+  font-size: 12px;
   font-weight: 800;
 }
 
 .slip-card h3 {
-  margin: 10px 0 14px;
+  min-width: 0;
+  margin: 0;
   color: var(--gold-light);
-  font-size: 23px;
-  line-height: 1.32;
+  font-size: 20px;
+  font-family: var(--font-editorial);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.copy-title-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 10px 0 14px;
+}
+
+.title-copy-button {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid rgba(244, 201, 107, 0.5);
+  border-radius: 10px;
+  color: var(--gold-light);
+  background: rgba(244, 201, 107, 0.08);
+}
+
+.title-copy-button svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.title-copy-button:active {
+  transform: scale(0.94);
+  background: rgba(244, 201, 107, 0.18);
 }
 
 .slip-card p#copyBody {
   margin: 0;
   color: var(--text);
-  font-size: 17px;
-  font-weight: 650;
-  line-height: 1.78;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.72;
   white-space: pre-wrap;
 }
 
@@ -1063,7 +1113,7 @@ button {
 
 .hashtags span {
   color: var(--cyan);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
 }
 
@@ -1082,8 +1132,23 @@ button {
   border: 1px solid var(--gold-line);
   border-radius: 999px;
   color: var(--gold-light);
+  font-size: 15px;
   font-weight: 800;
   background: rgba(18, 56, 62, 0.76);
+}
+
+.secondary-actions {
+  display: grid;
+  grid-template-columns: minmax(88px, 0.42fr) minmax(0, 1fr);
+  gap: 10px;
+}
+
+.secondary-actions .ghost-button {
+  width: 100%;
+}
+
+.reset-button {
+  padding-inline: 16px;
 }
 
 .toast {
@@ -1169,10 +1234,10 @@ button {
 
   .question-panel h2,
   .result-header h2 {
-    font-size: 30px;
+    font-size: 22px;
   }
 
   .branch-option {
-    font-size: 15px;
+    font-size: 13px;
   }
 }

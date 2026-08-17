@@ -16,8 +16,8 @@ const fallbackCopyLibrary = [
       "#跟我去看展",
       "#魔都看展",
     ],
-    companion: "和朋友",
-    category: "看展攻略",
+    companion: "好友同行",
+    category: "观展攻略",
     style: "真实分享",
     angle: "展览推荐",
     material: "世界树之巅",
@@ -35,30 +35,28 @@ const steps = [
     label: "第一段分支",
     question: "你是谁？",
     options: [
-      { label: "自己逛", value: "自己逛" },
-      { label: "和朋友", value: "和朋友", aliases: ["朋友", "和闺蜜", "同学结伴"] },
-      { label: "亲子同行", value: "亲子同行", aliases: ["亲子", "一家三口", "带娃约朋友"] },
-      { label: "情侣", value: "情侣" },
-      { label: "带爸妈", value: "带爸妈" },
-      { label: "家人同行", value: "家人", aliases: ["和家人", "三代同游"] },
+      { label: "独自探索", value: "独自探索" },
+      { label: "好友同行", value: "好友同行" },
+      { label: "亲子同行", value: "亲子同行" },
+      { label: "情侣同行", value: "情侣同行" },
+      { label: "长辈同行", value: "长辈同行" },
+      { label: "家人同行", value: "家人同行" },
     ],
   },
   {
     key: "category",
     label: "第二段分支",
     question: "你想揭开哪一面？",
+    multiple: true,
     options: [
-      { label: "看展攻略", value: "看展攻略" },
-      { label: "实时问答", value: "实时问答" },
-      { label: "AI讲解体验", value: "AI讲解体验" },
-      { label: "文物深度解读", value: "文物深度解读" },
-      { label: "打卡出片", value: "打卡出片" },
-      { label: "亲子研学", value: "亲子研学" },
-      { label: "活动引流", value: "活动引流" },
-      { label: "文明谱系", value: "文明谱系" },
-      { label: "数字人陪伴", value: "数字人陪伴" },
-      { label: "票务预算", value: "票务预算" },
-      { label: "外地游客", value: "外地游客" },
+      { label: "观展攻略", value: "观展攻略" },
+      { label: "现场问答", value: "现场问答" },
+      { label: "智能导览", value: "智能导览" },
+      { label: "文物解读", value: "文物解读" },
+      { label: "文明故事", value: "文明故事" },
+      { label: "拍照打卡", value: "拍照打卡" },
+      { label: "亲子探索", value: "亲子探索" },
+      { label: "活动资讯", value: "活动资讯" },
     ],
   },
   {
@@ -70,6 +68,7 @@ const steps = [
       { label: "轻松活泼", value: "轻松活泼" },
       { label: "攻略收藏", value: "攻略收藏" },
       { label: "专业克制", value: "专业克制" },
+      { label: "强网感", value: "强网感" },
     ],
   },
 ];
@@ -135,7 +134,7 @@ function loadScreenAssets(name) {
 
 async function loadCopyLibrary() {
   try {
-    const response = await fetch(`${DATA_URL}?v=2`, { cache: "force-cache" });
+    const response = await fetch(`${DATA_URL}?v=4`, { cache: "force-cache" });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
     if (!Array.isArray(data) || data.length === 0) throw new Error("empty library");
@@ -216,7 +215,7 @@ function chooseByChance() {
 
   if (current.multiple) {
     const shuffled = [...current.options].sort(() => Math.random() - 0.5);
-    const count = Math.min(shuffled.length, 2 + Math.floor(Math.random() * 2));
+    const count = Math.min(shuffled.length, 1 + Math.floor(Math.random() * 3));
     state.selections[current.key] = shuffled.slice(0, count).map((item) => item.value);
     renderStep();
     treeProgress.dataset.lit = String(state.step + 1);
@@ -401,6 +400,23 @@ async function copyCurrentText() {
   }
 }
 
+async function copyTitleOnly() {
+  const title = state.currentCopy?.title || "";
+  if (!title) return;
+
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(title);
+    } else {
+      fallbackCopy(title);
+    }
+    showToast("标题已复制");
+  } catch (error) {
+    fallbackCopy(title);
+    showToast("标题已复制");
+  }
+}
+
 function fallbackCopy(text) {
   const textarea = document.createElement("textarea");
   textarea.value = text;
@@ -431,6 +447,15 @@ function reroll() {
   state.currentCopy = pickCopy();
   renderResult();
   showToast("已换一支灵感签");
+}
+
+function restartQuestions() {
+  closeSheet();
+  state.step = 0;
+  state.selections = {};
+  treeProgress.dataset.lit = "0";
+  renderStep();
+  showScreen("choose");
 }
 
 function vibrate() {
@@ -493,8 +518,16 @@ document.addEventListener("click", (event) => {
     copyCurrentText();
   }
 
+  if (action === "copy-title") {
+    copyTitleOnly();
+  }
+
   if (action === "reroll") {
     reroll();
+  }
+
+  if (action === "restart") {
+    restartQuestions();
   }
 
   if (action === "close-sheet") {
