@@ -1,0 +1,45 @@
+{
+  "$schema": "https://sumhi.dev/schemas/config-v1.json",
+  "schemaVersion": 1,
+  "app": {
+    "id": "2be508e3-ce25-4f25-b850-4b9588b0c1e3",
+    "name": "上博世界树文案签",
+    "environment": "prod",
+    "apiBase": "https://s-api.shdaex.com"
+  },
+  "appSlug": "app-000054",
+  "projectKind": "frontend-static",
+  "repository": {
+    "provider": "gitlab",
+    "baseUrl": "https://git.imgo.tv",
+    "namespace": "dm/tva",
+    "projectPath": "dm/tva/app-000054",
+    "defaultBranch": "main",
+    "testBranch": "test"
+  },
+  "units": {
+    "frontend": {
+      "enabled": true,
+      "rootDir": ".",
+      "deployUnitName": "frontend",
+      "packageManager": "npm",
+      "build": {
+        "command": "npm run build",
+        "outputDir": "dist"
+      },
+      "docker": {
+        "baseImage": "nginx:1.27-alpine"
+      }
+    }
+  },
+  "deploy": {
+    "testRef": "test",
+    "prodTagPattern": "v{semver}",
+    "testDomainSuffix": "shdaex.com",
+    "prodDomainSuffix": "shuziwenbo.cn",
+    "routeMode": "path"
+  },
+  "database": {
+    "enabled": false
+  }
+}

@@ -6,3 +6,8 @@ node_modules/
 dist/
 .vite/
 *.log
+.sumhi/
+.env
+.env.local
+.env.*.local
+coverage/
